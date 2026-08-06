@@ -1,0 +1,1884 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="視覺化設計：資訊圖表理論、技巧、圖表選擇、互動設計、AI 與教學實作完整教材。">
+<title>視覺化設計：資訊圖表（Infographics）的理論與技巧</title>
+<style>
+:root{
+  --bg:#f4f7fb;--panel:#ffffff;--ink:#17324d;--text:#243447;--muted:#627386;
+  --line:#d9e3ec;--accent:#2774ae;--accent2:#218c74;--accent3:#e58e26;
+  --accent4:#6c5ce7;--soft:#eaf3fa;--shadow:0 12px 30px rgba(20,52,92,.10);
+  --font-scale:1;
+}
+[data-theme="dark"]{
+  --bg:#0f1720;--panel:#172331;--ink:#eaf4ff;--text:#d9e7f2;--muted:#9fb0c0;
+  --line:#314358;--accent:#64b5f6;--accent2:#57d1ad;--accent3:#ffb454;
+  --accent4:#a79cff;--soft:#1d3043;--shadow:0 14px 34px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Microsoft JhengHei","Noto Sans TC",Arial,sans-serif;font-size:calc(16px * var(--font-scale));line-height:1.78}
+button,input,select{font:inherit}
+a{color:inherit}
+.progress-top{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));width:0;z-index:1000}
+.topbar{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1440px;margin:auto;padding:.7rem 1rem;display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.brand{font-weight:800;color:var(--ink);margin-right:auto;display:flex;align-items:center;gap:.55rem}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent4));display:grid;place-items:center;color:white;font-weight:900}
+.tool-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:.48rem .72rem;cursor:pointer}
+.tool-btn:hover{border-color:var(--accent);color:var(--accent)}
+.search-wrap{position:relative;min-width:220px;flex:0 1 330px}
+.search-wrap input{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:.55rem .75rem .55rem 2.2rem;outline:none}
+.search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.search-icon{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:var(--muted)}
+.hero{background:linear-gradient(135deg,#14345c 0%,#2774ae 52%,#22a6b3 100%);color:white;padding:4.5rem 1.2rem 3.5rem;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;border:28px solid rgba(255,255,255,.10)}
+.hero:before{width:260px;height:260px;right:-90px;top:-120px}.hero:after{width:180px;height:180px;left:-80px;bottom:-120px}
+.hero-inner{max-width:1120px;margin:auto;position:relative;z-index:1}
+.eyebrow{display:inline-flex;gap:.5rem;align-items:center;padding:.35rem .65rem;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.12);font-size:.9rem}
+.hero h1{font-size:clamp(2rem,5vw,4.2rem);line-height:1.12;margin:1rem 0 .8rem;letter-spacing:-.02em}
+.hero p{max-width:820px;font-size:clamp(1rem,2vw,1.25rem);opacity:.92}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
+.hero-btn{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;border-radius:12px;padding:.65rem .9rem;font-weight:700;background:white;color:#14345c;border:0;cursor:pointer}
+.hero-btn.secondary{background:rgba(255,255,255,.12);color:white;border:1px solid rgba(255,255,255,.35)}
+.pillars{max-width:1120px;margin:-1.6rem auto 2.5rem;padding:0 1rem;position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.pillar{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1.15rem;box-shadow:var(--shadow)}
+.pillar strong{display:block;color:var(--ink);font-size:1.08rem;margin-bottom:.25rem}.pillar span{color:var(--muted);font-size:.94rem}
+.pillar-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:white;font-weight:900;margin-bottom:.7rem}
+.pillar:nth-child(1) .pillar-icon{background:var(--accent)}.pillar:nth-child(2) .pillar-icon{background:var(--accent2)}.pillar:nth-child(3) .pillar-icon{background:var(--accent3)}
+.layout{max-width:1440px;margin:auto;padding:0 1rem 4rem;display:grid;grid-template-columns:300px minmax(0,1fr);gap:1.35rem;align-items:start}
+.sidebar{position:sticky;top:76px;max-height:calc(100vh - 94px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1rem;box-shadow:var(--shadow)}
+.sidebar h2{font-size:1.05rem;margin:.2rem 0 .7rem;color:var(--ink)}
+.toc-link{display:flex;gap:.65rem;align-items:flex-start;text-decoration:none;padding:.48rem .55rem;border-radius:10px;color:var(--muted);font-size:.9rem;line-height:1.4}
+.toc-link span{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:800}
+.toc-link:hover,.toc-link.active{background:var(--soft);color:var(--ink)}
+.main{min-width:0}
+.control-panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+.control-row{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}
+.filter-chip{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:.42rem .75rem;cursor:pointer}
+.filter-chip.active{background:var(--accent);border-color:var(--accent);color:white}
+.result-note{margin-left:auto;color:var(--muted);font-size:.9rem}
+.visual-guide{display:grid;grid-template-columns:1.15fr .85fr;gap:1rem;margin-bottom:1rem}
+.visual-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1rem;box-shadow:var(--shadow)}
+.visual-card h2{font-size:1.1rem;color:var(--ink);margin:.1rem 0 .6rem}
+.formula{background:linear-gradient(135deg,var(--soft),color-mix(in srgb,var(--accent4) 12%,var(--panel)));border-left:5px solid var(--accent4);padding:1rem;border-radius:14px;font-weight:800;color:var(--ink);text-align:center}
+.flow{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-top:.8rem}
+.flow-node{padding:.48rem .65rem;border:1px solid var(--line);background:var(--panel);border-radius:10px;font-size:.9rem}.flow-arrow{color:var(--accent);font-weight:900}
+.chart-tool label{display:block;font-weight:700;color:var(--ink);margin-bottom:.35rem}.chart-tool select{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);padding:.6rem .7rem}.tool-result{margin-top:.75rem;padding:.85rem;border-radius:14px;background:var(--soft);border-left:4px solid var(--accent2);min-height:72px}
+.chapter{background:var(--panel);border:1px solid var(--line);border-radius:18px;margin-bottom:1rem;overflow:hidden;box-shadow:0 8px 22px rgba(20,52,92,.06);scroll-margin-top:88px}
+.chapter.hidden{display:none}
+.chapter-toggle{width:100%;border:0;background:linear-gradient(90deg,var(--soft),var(--panel));color:var(--ink);padding:1rem 1.1rem;display:flex;align-items:center;gap:.8rem;text-align:left;cursor:pointer}
+.chapter-toggle:hover{background:color-mix(in srgb,var(--soft) 75%,var(--panel))}
+.chapter-no{display:grid;place-items:center;min-width:42px;height:42px;border-radius:12px;background:var(--accent);color:white;font-weight:900;font-variant-numeric:tabular-nums}
+.chapter:nth-of-type(6n+2) .chapter-no{background:var(--accent2)}.chapter:nth-of-type(6n+3) .chapter-no{background:var(--accent3)}.chapter:nth-of-type(6n+4) .chapter-no{background:var(--accent4)}
+.chapter-title{font-weight:800;font-size:1.18rem;flex:1}.chapter-arrow{font-size:1.2rem;transition:.2s transform}.chapter.collapsed .chapter-arrow{transform:rotate(-90deg)}
+.chapter-body{padding:1.1rem 1.25rem 1.35rem}.chapter.collapsed .chapter-body{display:none}
+.chapter-body h3{color:var(--accent);font-size:1.12rem;margin:1.4rem 0 .55rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+.chapter-body h4{color:var(--accent2);font-size:1rem;margin:1.1rem 0 .35rem}
+.chapter-body p{margin:.55rem 0}.chapter-body ul,.chapter-body ol{padding-left:1.35rem}.chapter-body li{margin:.2rem 0}
+.callout{margin:1rem 0;padding:1rem 1.1rem;border-radius:14px;background:var(--soft);border-left:5px solid var(--accent4);color:var(--ink);font-weight:700}
+.table-scroll{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:620px;background:var(--panel)}th,td{padding:.7rem .8rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--ink);color:var(--panel);font-weight:700}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:color-mix(in srgb,var(--soft) 45%,var(--panel))}
+mark{background:#ffe58a;color:#2b2b2b;border-radius:3px;padding:0 .08em}
+.checklist{margin-top:1rem}.checklist-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}.check-item{display:flex;gap:.6rem;align-items:flex-start;padding:.65rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.check-item input{margin-top:.28rem;accent-color:var(--accent2)}
+.check-progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:.7rem 0}.check-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:.25s}
+.quiz{margin-top:1rem}.quiz-q{border-top:1px solid var(--line);padding:.85rem 0}.quiz-q:first-child{border-top:0}.quiz-options{display:grid;gap:.4rem;margin-top:.4rem}.quiz-options label{display:flex;gap:.45rem;align-items:flex-start}.quiz-result{padding:.8rem;border-radius:12px;background:var(--soft);margin-top:.7rem;display:none}
+.back-top{position:fixed;right:1rem;bottom:1rem;width:48px;height:48px;border-radius:50%;border:0;background:var(--accent);color:white;cursor:pointer;box-shadow:var(--shadow);display:none;font-size:1.1rem}
+.empty-state{display:none;padding:2rem;text-align:center;background:var(--panel);border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
+footer{max-width:1120px;margin:2rem auto 0;padding:2rem 1rem;color:var(--muted);text-align:center;border-top:1px solid var(--line)}
+.mobile-toc{display:none}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.sidebar{display:none}.mobile-toc{display:block}.visual-guide{grid-template-columns:1fr}.pillars{grid-template-columns:1fr}.result-note{width:100%;margin-left:0}.checklist-grid{grid-template-columns:1fr}}
+@media(max-width:640px){body{line-height:1.7}.topbar-inner{gap:.45rem}.brand span:last-child{display:none}.search-wrap{order:3;flex-basis:100%;max-width:none}.hero{padding-top:3rem}.hero h1{font-size:2.15rem}.chapter-body{padding:1rem}.chapter-title{font-size:1.02rem}.chapter-no{min-width:38px;height:38px}.tool-btn{padding:.42rem .58rem}}
+@media print{.topbar,.sidebar,.control-panel,.back-top,.hero-actions,.chart-tool,.checklist,.quiz,.mobile-toc{display:none!important}.hero{background:white;color:#17324d;padding:1rem 0}.pillars{margin:0 auto 1rem}.layout{display:block;max-width:none}.chapter{box-shadow:none;break-inside:avoid-page}.chapter.collapsed .chapter-body{display:block}.chapter-toggle{background:#eef5fb}.progress-top{display:none}body{background:white;font-size:11pt}}
+</style>
+</head>
+<body>
+<div class="progress-top" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="brand-mark">I</span><span>資訊圖表設計指南</span></div>
+    <div class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="搜尋 24 個章節內容…" aria-label="搜尋內容"></div>
+    <button id="fontDown" class="tool-btn" type="button" aria-label="縮小字體">A−</button>
+    <button id="fontUp" class="tool-btn" type="button" aria-label="放大字體">A＋</button>
+    <button id="themeBtn" class="tool-btn" type="button">深色</button>
+    <button id="printBtn" class="tool-btn" type="button">列印</button>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">完整教學版 · 24 個主題章節</span>
+    <h1>視覺化設計：<br>資訊圖表（Infographics）</h1>
+    <p>從視覺層級、完形心理與認知負荷，延伸到圖表選擇、構圖、色彩、互動設計、資料故事、AI 輔助與學生實作。</p>
+    <div class="hero-actions"><a class="hero-btn" href="#chapter-1">開始閱讀</a><a class="hero-btn secondary" href="#practice">進入實作工具</a></div>
+  </div>
+</section>
+<div class="pillars" aria-label="優良資訊圖表的三個條件">
+  <div class="pillar"><div class="pillar-icon">01</div><strong>資訊正確</strong><span>資料可信、比例誠實、來源與脈絡完整。</span></div>
+  <div class="pillar"><div class="pillar-icon">02</div><strong>結構清楚</strong><span>層級、分組與閱讀動線符合讀者認知。</span></div>
+  <div class="pillar"><div class="pillar-icon">03</div><strong>視覺易懂</strong><span>圖文互補、色彩一致、留白與強調適切。</span></div>
+</div>
+<div class="layout">
+  <aside class="sidebar" aria-label="章節目錄"><h2>章節目錄</h2><a class="toc-link" href="#chapter-1" data-target="chapter-1"><span>01</span>一、什麼是資訊圖表？</a><a class="toc-link" href="#chapter-2" data-target="chapter-2"><span>02</span>二、資訊圖表的核心理論</a><a class="toc-link" href="#chapter-3" data-target="chapter-3"><span>03</span>三、資訊圖表的常見類型</a><a class="toc-link" href="#chapter-4" data-target="chapter-4"><span>04</span>四、資訊圖表的實作技巧</a><a class="toc-link" href="#chapter-5" data-target="chapter-5"><span>05</span>五、資訊圖表的設計流程</a><a class="toc-link" href="#chapter-6" data-target="chapter-6"><span>06</span>六、常見設計錯誤</a><a class="toc-link" href="#chapter-7" data-target="chapter-7"><span>07</span>七、教學用資訊圖表的設計原則</a><a class="toc-link" href="#chapter-8" data-target="chapter-8"><span>08</span>八、資訊圖表完成檢核表</a><a class="toc-link" href="#chapter-9" data-target="chapter-9"><span>09</span>九、資訊圖表的核心公式</a><a class="toc-link" href="#chapter-10" data-target="chapter-10"><span>10</span>十、進階資訊圖表設計理論</a><a class="toc-link" href="#chapter-11" data-target="chapter-11"><span>11</span>十一、資訊圖表的構圖方法</a><a class="toc-link" href="#chapter-12" data-target="chapter-12"><span>12</span>十二、版面尺寸與媒介設計</a><a class="toc-link" href="#chapter-13" data-target="chapter-13"><span>13</span>十三、不同圖表的設計技巧</a><a class="toc-link" href="#chapter-14" data-target="chapter-14"><span>14</span>十四、圖示系統的建立方法</a><a class="toc-link" href="#chapter-15" data-target="chapter-15"><span>15</span>十五、資訊圖表中的文字寫作</a><a class="toc-link" href="#chapter-16" data-target="chapter-16"><span>16</span>十六、色彩系統的進階運用</a><a class="toc-link" href="#chapter-17" data-target="chapter-17"><span>17</span>十七、資訊圖表的無障礙設計</a><a class="toc-link" href="#chapter-18" data-target="chapter-18"><span>18</span>十八、資訊圖表中的互動設計</a><a class="toc-link" href="#chapter-19" data-target="chapter-19"><span>19</span>十九、資訊圖表與資料故事</a><a class="toc-link" href="#chapter-20" data-target="chapter-20"><span>20</span>二十、AI 輔助資訊圖表設計</a><a class="toc-link" href="#chapter-21" data-target="chapter-21"><span>21</span>二十一、資訊圖表品質評量規準</a><a class="toc-link" href="#chapter-22" data-target="chapter-22"><span>22</span>二十二、學生資訊圖表實作活動</a><a class="toc-link" href="#chapter-23" data-target="chapter-23"><span>23</span>二十三、資訊圖表設計範例架構</a><a class="toc-link" href="#chapter-24" data-target="chapter-24"><span>24</span>二十四、資訊圖表設計的最終原則</a></aside>
+  <main class="main">
+    <div class="control-panel">
+      <div class="control-row"><button class="filter-chip active" data-filter="all" type="button">全部章節</button><button class="filter-chip" data-filter="1,2,3,4,5,6,7,8,9" type="button">基礎理論</button><button class="filter-chip" data-filter="10,11,12,13,14,15,16" type="button">進階設計</button><button class="filter-chip" data-filter="17,18,19" type="button">互動與敘事</button><button class="filter-chip" data-filter="20,21,22,23,24" type="button">AI 與教學</button><button id="expandAll" class="tool-btn" type="button">全部展開</button><button id="collapseAll" class="tool-btn" type="button">全部收合</button><span class="result-note">顯示 24／24 個章節</span></div>
+      <div class="mobile-toc" style="margin-top:.8rem"><label for="mobileToc"><strong>快速跳至章節</strong></label><select id="mobileToc" style="width:100%;margin-top:.35rem;padding:.6rem;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text)"><option value="chapter-1">01｜一、什麼是資訊圖表？</option><option value="chapter-2">02｜二、資訊圖表的核心理論</option><option value="chapter-3">03｜三、資訊圖表的常見類型</option><option value="chapter-4">04｜四、資訊圖表的實作技巧</option><option value="chapter-5">05｜五、資訊圖表的設計流程</option><option value="chapter-6">06｜六、常見設計錯誤</option><option value="chapter-7">07｜七、教學用資訊圖表的設計原則</option><option value="chapter-8">08｜八、資訊圖表完成檢核表</option><option value="chapter-9">09｜九、資訊圖表的核心公式</option><option value="chapter-10">10｜十、進階資訊圖表設計理論</option><option value="chapter-11">11｜十一、資訊圖表的構圖方法</option><option value="chapter-12">12｜十二、版面尺寸與媒介設計</option><option value="chapter-13">13｜十三、不同圖表的設計技巧</option><option value="chapter-14">14｜十四、圖示系統的建立方法</option><option value="chapter-15">15｜十五、資訊圖表中的文字寫作</option><option value="chapter-16">16｜十六、色彩系統的進階運用</option><option value="chapter-17">17｜十七、資訊圖表的無障礙設計</option><option value="chapter-18">18｜十八、資訊圖表中的互動設計</option><option value="chapter-19">19｜十九、資訊圖表與資料故事</option><option value="chapter-20">20｜二十、AI 輔助資訊圖表設計</option><option value="chapter-21">21｜二十一、資訊圖表品質評量規準</option><option value="chapter-22">22｜二十二、學生資訊圖表實作活動</option><option value="chapter-23">23｜二十三、資訊圖表設計範例架構</option><option value="chapter-24">24｜二十四、資訊圖表設計的最終原則</option></select></div>
+    </div>
+    <section class="visual-guide" id="practice">
+      <div class="visual-card">
+        <h2>資訊圖表的核心公式</h2>
+        <div class="formula">資訊圖表品質＝正確資料 × 清楚結構 × 適當視覺 × 明確目的</div>
+        <div class="flow" aria-label="資訊圖表設計流程"><span class="flow-node">定義問題</span><span class="flow-arrow">→</span><span class="flow-node">整理資料</span><span class="flow-arrow">→</span><span class="flow-node">建立敘事</span><span class="flow-arrow">→</span><span class="flow-node">選擇形式</span><span class="flow-arrow">→</span><span class="flow-node">測試輸出</span></div>
+      </div>
+      <div class="visual-card chart-tool">
+        <h2>圖表選擇工具</h2>
+        <label for="chartSelect">你想呈現哪一種資料關係？</label>
+        <select id="chartSelect"><option value="compare">比較不同類別</option><option value="trend">呈現時間趨勢</option><option value="share">呈現整體占比</option><option value="relation">呈現兩個數值的關係</option><option value="process">呈現步驟與流程</option><option value="time">呈現事件時間順序</option><option value="location">呈現地區差異</option><option value="hierarchy">呈現分類與層級</option></select>
+        <div id="chartResult" class="tool-result" aria-live="polite"></div>
+      </div>
+    </section>
+    <div class="empty-state">找不到符合條件的內容，請嘗試其他關鍵字。</div>
+    <section class="chapter" data-index="1" data-title="一、什麼是資訊圖表？" id="chapter-1"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">01</span><span class="chapter-title">一、什麼是資訊圖表？</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<p>資訊圖表是將<strong>資料、文字、圖像、圖示、圖表與版面設計</strong>整合在一起，讓複雜內容能被快速理解、比較與記憶的視覺傳達形式。</p>
+<p>它並不是單純把文字「裝飾得漂亮」，而是透過視覺設計協助讀者：</p>
+<ul>
+<li>快速掌握核心重點</li>
+<li>看見資料之間的關係</li>
+<li>理解流程、順序與因果</li>
+<li>比較不同項目的差異</li>
+<li>記住重要概念</li>
+<li>做出判斷或採取行動</li>
+</ul>
+<p>一張好的資訊圖表應同時具備三個條件：</p>
+<blockquote class="callout">
+<p><strong>資訊正確、結構清楚、視覺易懂。</strong></p>
+</blockquote>
+</div></section><section class="chapter" data-index="2" data-title="二、資訊圖表的核心理論" id="chapter-2"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">02</span><span class="chapter-title">二、資訊圖表的核心理論</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<h3>1. 視覺層級理論</h3>
+<p>視覺層級是利用字體大小、位置、色彩、留白與對比，引導讀者依照預定順序閱讀。</p>
+<p>一般閱讀順序可以設計為：</p>
+<ol>
+<li>主標題</li>
+<li>核心數據或主要圖像</li>
+<li>各區塊標題</li>
+<li>說明文字</li>
+<li>資料來源與補充資訊</li>
+</ol>
+<p>常見的層級方法包括：</p>
+<ul>
+<li>大字比小字先被看見</li>
+<li>高對比色比低對比色醒目</li>
+<li>位於上方或中央的元素較容易被注意</li>
+<li>獨立且留白較多的元素容易成為焦點</li>
+<li>粗體比細體更具強調效果</li>
+</ul>
+<p>資訊圖表不應讓每個元素都同樣醒目，否則讀者會不知道先看哪裡。</p>
+<h3>2. 完形心理學 Gestalt Principles</h3>
+<p>完形心理學說明人類如何將零散的視覺元素，自動組織成完整結構。</p>
+<h4>接近性</h4>
+<p>距離相近的元素，會被認為屬於同一組。</p>
+<p>例如將同一主題的圖示、數字與說明文字放在一起，而不是依靠大量框線區隔。</p>
+<h4>相似性</h4>
+<p>顏色、形狀或大小相似的元素，容易被視為同一類別。</p>
+<p>例如：</p>
+<ul>
+<li>藍色代表優點</li>
+<li>橘色代表問題</li>
+<li>綠色代表解決方法</li>
+</ul>
+<h4>連續性</h4>
+<p>視線會自然沿著線條、箭頭或排列方向移動。</p>
+<p>適合用於：</p>
+<ul>
+<li>流程圖</li>
+<li>時間軸</li>
+<li>步驟說明</li>
+<li>因果關係</li>
+</ul>
+<h4>封閉性</h4>
+<p>即使圖形不完整，大腦仍會自動補足輪廓。</p>
+<p>設計時可利用簡化圖形，減少不必要的裝飾。</p>
+<h4>圖與地</h4>
+<p>讀者必須清楚區分主要資訊與背景。</p>
+<p>因此背景不宜過度花俏，也不應干擾文字閱讀。</p>
+<h3>3. 認知負荷理論</h3>
+<p>人的工作記憶容量有限。當資訊太多、版面太亂或同時出現太多視覺刺激時，讀者就容易放棄閱讀。</p>
+<p>認知負荷可分為：</p>
+<h4>內在認知負荷</h4>
+<p>內容本身的複雜程度。</p>
+<p>例如統計分析通常比單純步驟說明更難理解。</p>
+<h4>外在認知負荷</h4>
+<p>因設計不良而額外產生的負擔。</p>
+<p>例如：</p>
+<ul>
+<li>字體太小</li>
+<li>顏色過多</li>
+<li>圖示意義不明</li>
+<li>資料排列混亂</li>
+<li>裝飾元素過多</li>
+</ul>
+<h4>有效認知負荷</h4>
+<p>讀者為理解、整理與建立知識而投入的思考。</p>
+<p>好的資訊圖表應降低不必要的外在負荷，把讀者注意力留給真正重要的資訊。</p>
+<h3>4. 雙碼理論 Dual Coding Theory</h3>
+<p>人類可以透過兩種主要系統處理資訊：</p>
+<ul>
+<li>語文系統：文字、語句、標籤</li>
+<li>視覺系統：圖片、圖示、圖表、空間位置</li>
+</ul>
+<p>當文字與圖像彼此補充時，理解與記憶效果通常會更好。</p>
+<p>例如介紹「水循環」時，同時使用：</p>
+<ul>
+<li>蒸發、凝結、降水等文字</li>
+<li>雲、水滴、太陽等圖示</li>
+<li>表示移動方向的箭頭</li>
+</ul>
+<p>但圖像必須和內容有關，純裝飾圖片不一定能促進學習，反而可能增加干擾。</p>
+<h3>5. 前注意特徵 Preattentive Attributes</h3>
+<p>人類在尚未仔細思考前，就能迅速注意到某些視覺差異，例如：</p>
+<ul>
+<li>顏色</li>
+<li>大小</li>
+<li>形狀</li>
+<li>方向</li>
+<li>位置</li>
+<li>長度</li>
+<li>粗細</li>
+<li>明暗</li>
+</ul>
+<p>例如在一群灰色圓點中放入一個紅色圓點，讀者幾乎會立刻發現它。</p>
+<p>因此，可利用前注意特徵強調：</p>
+<ul>
+<li>最大值</li>
+<li>異常值</li>
+<li>關鍵年份</li>
+<li>重要步驟</li>
+<li>警告訊息</li>
+<li>行動按鈕</li>
+</ul>
+<p>但一個畫面若同時有太多顏色、粗體和大型元素，強調效果就會消失。</p>
+<h3>6. 資料墨水比 Data-Ink Ratio</h3>
+<p>資料視覺化專家 Edward Tufte 提出的概念，強調圖表中的視覺元素應盡量用於呈現資料，而不是裝飾。</p>
+<p>可以刪除或弱化：</p>
+<ul>
+<li>過粗的格線</li>
+<li>不必要的邊框</li>
+<li>立體陰影</li>
+<li>裝飾性背景</li>
+<li>重複的圖例</li>
+<li>沒有意義的圖案</li>
+</ul>
+<p>核心原則是：</p>
+<blockquote class="callout">
+<p>每一個視覺元素都應有明確功能。</p>
+</blockquote>
+<p>極簡並不代表單調，而是讓重要資訊更容易被看見。</p>
+<h3>7. 視覺敘事理論</h3>
+<p>好的資訊圖表不只是呈現資料，也應該具有清楚的敘事路徑。</p>
+<p>常見結構為：</p>
+<ol>
+<li><strong>背景</strong>：這個議題為何重要？</li>
+<li><strong>問題</strong>：目前發生了什麼？</li>
+<li><strong>證據</strong>：有哪些資料支持？</li>
+<li><strong>分析</strong>：資料代表什麼？</li>
+<li><strong>結論</strong>：最重要的發現是什麼？</li>
+<li><strong>行動</strong>：讀者接下來可以做什麼？</li>
+</ol>
+<p>資訊圖表的目的不是把所有資料塞進去，而是幫助讀者看見一個明確觀點。</p>
+</div></section><section class="chapter" data-index="3" data-title="三、資訊圖表的常見類型" id="chapter-3"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">03</span><span class="chapter-title">三、資訊圖表的常見類型</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<h3>1. 統計型資訊圖表</h3>
+<p>以數字、比例、排名或調查結果為主。</p>
+<p>適合呈現：</p>
+<ul>
+<li>問卷結果</li>
+<li>人口資料</li>
+<li>使用率</li>
+<li>成長率</li>
+<li>前五名排行榜</li>
+</ul>
+<p>設計重點是突出關鍵數字，並提供比較基準。</p>
+<h3>2. 流程型資訊圖表</h3>
+<p>用來呈現步驟、程序與操作順序。</p>
+<p>例如：</p>
+<ul>
+<li>小論文研究流程</li>
+<li>實驗操作步驟</li>
+<li>問題解決流程</li>
+<li>資訊查證流程</li>
+</ul>
+<p>應搭配編號、箭頭與一致的節點設計。</p>
+<h3>3. 時間軸資訊圖表</h3>
+<p>按照時間順序呈現事件與發展。</p>
+<p>例如：</p>
+<ul>
+<li>歷史事件</li>
+<li>科技演進</li>
+<li>專案進度</li>
+<li>個人學習歷程</li>
+</ul>
+<p>時間方向必須固定，避免一部分由左到右、另一部分又由上到下。</p>
+<h3>4. 比較型資訊圖表</h3>
+<p>用於呈現兩個或多個項目的異同。</p>
+<p>例如：</p>
+<ul>
+<li>傳統搜尋與生成式 AI</li>
+<li>紙本閱讀與數位閱讀</li>
+<li>不同能源的優缺點</li>
+<li>兩種研究方法的比較</li>
+</ul>
+<p>可使用並排欄位、比較表、雷達圖或雙向結構。</p>
+<h3>5. 階層型資訊圖表</h3>
+<p>呈現分類、層級與上下關係。</p>
+<p>例如：</p>
+<ul>
+<li>組織架構</li>
+<li>生物分類</li>
+<li>知識層次</li>
+<li>需求金字塔</li>
+</ul>
+<p>常見形式包括樹狀圖、金字塔與同心圓。</p>
+<h3>6. 地理型資訊圖表</h3>
+<p>結合地圖呈現地區差異。</p>
+<p>例如：</p>
+<ul>
+<li>各縣市人口</li>
+<li>全球氣候分布</li>
+<li>旅遊路線</li>
+<li>疫情或災害分布</li>
+</ul>
+<p>地圖應有圖例、單位、範圍與資料時間，不能只用色彩卻沒有說明。</p>
+<h3>7. 解剖與構造型資訊圖表</h3>
+<p>用圖像標示物件的部位、結構與功能。</p>
+<p>例如：</p>
+<ul>
+<li>顯微鏡構造</li>
+<li>人體器官</li>
+<li>車輛零件</li>
+<li>電腦硬體</li>
+</ul>
+<p>標示線應避免互相交叉，名稱最好排列整齊。</p>
+</div></section><section class="chapter" data-index="4" data-title="四、資訊圖表的實作技巧" id="chapter-4"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">04</span><span class="chapter-title">四、資訊圖表的實作技巧</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<h3>1. 先決定溝通目的</h3>
+<p>設計前先回答：</p>
+<ul>
+<li>我要傳達的核心訊息是什麼？</li>
+<li>讀者看完後應該知道什麼？</li>
+<li>讀者是否需要採取行動？</li>
+<li>這張圖表是用於教學、簡報、社群媒體還是報告？</li>
+</ul>
+<p>建議將核心訊息濃縮成一句話。</p>
+<p>例如：</p>
+<blockquote class="callout">
+<p>多數高中生會使用生成式 AI，但仍缺乏資料查證習慣。</p>
+</blockquote>
+<p>後續所有數據、圖表與文字都應支持這句話。</p>
+<h3>2. 了解目標受眾</h3>
+<p>不同受眾需要不同程度的內容。</p>
+<p>以高中生為例：</p>
+<ul>
+<li>避免過多專業術語</li>
+<li>搭配具體生活案例</li>
+<li>文字宜短而清楚</li>
+<li>使用容易理解的圖示</li>
+<li>字級不可過小</li>
+<li>避免一次呈現過多數據</li>
+</ul>
+<p>面對專業受眾，則可以提供更多方法、樣本數與資料限制。</p>
+<h3>3. 建立資訊架構</h3>
+<p>先整理內容，再開始美化。</p>
+<p>可將資料分為：</p>
+<ul>
+<li>核心結論</li>
+<li>主要證據</li>
+<li>次要說明</li>
+<li>案例</li>
+<li>行動建議</li>
+<li>資料來源</li>
+</ul>
+<p>一張資訊圖表通常以三至五個主要區塊最容易閱讀。</p>
+<p>若內容太多，應拆成系列圖表，而不是硬塞在同一張版面。</p>
+<h3>4. 選擇正確圖表</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>溝通目的</th>
+<th>適合圖表</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>比較不同項目</td>
+<td>長條圖</td>
+</tr>
+<tr>
+<td>顯示時間變化</td>
+<td>折線圖</td>
+</tr>
+<tr>
+<td>呈現占比</td>
+<td>圓餅圖、百分比長條圖</td>
+</tr>
+<tr>
+<td>顯示排名</td>
+<td>水平長條圖</td>
+</tr>
+<tr>
+<td>顯示分布</td>
+<td>直方圖、箱型圖</td>
+</tr>
+<tr>
+<td>顯示兩變數關係</td>
+<td>散布圖</td>
+</tr>
+<tr>
+<td>呈現步驟</td>
+<td>流程圖</td>
+</tr>
+<tr>
+<td>呈現時間順序</td>
+<td>時間軸</td>
+</tr>
+<tr>
+<td>呈現位置差異</td>
+<td>地圖</td>
+</tr>
+<tr>
+<td>呈現分類關係</td>
+<td>樹狀圖</td>
+</tr>
+</tbody>
+</table></div>
+<p>圓餅圖不宜放太多類別。當類別超過五至六個，通常長條圖更容易比較。</p>
+<h3>5. 使用網格建立版面</h3>
+<p>網格可以讓標題、文字、圖片與圖表保持整齊。</p>
+<p>常見網格包括：</p>
+<ul>
+<li>單欄式：適合手機與直式長圖</li>
+<li>雙欄式：適合比較型內容</li>
+<li>三欄式：適合多個同等重要的項目</li>
+<li>模組式：適合卡片型資訊圖表</li>
+</ul>
+<p>應維持一致的：</p>
+<ul>
+<li>邊界</li>
+<li>欄寬</li>
+<li>區塊間距</li>
+<li>對齊方式</li>
+<li>標題位置</li>
+</ul>
+<p>整齊的版面比大量裝飾更能產生專業感。</p>
+<h3>6. 建立清楚的閱讀動線</h3>
+<p>常見閱讀動線包括：</p>
+<h4>Z 型動線</h4>
+<p>適合橫式簡報或網頁版面。</p>
+<p>讀者通常由左上移向右上，再往左下，最後到右下。</p>
+<h4>F 型動線</h4>
+<p>常見於文字較多的網頁。</p>
+<p>讀者先橫向掃描標題，再沿左側向下閱讀。</p>
+<h4>垂直動線</h4>
+<p>適合手機、海報與社群長圖。</p>
+<p>由上至下依序呈現背景、證據、結論與行動。</p>
+<p>流程型圖表可利用箭頭與編號，但箭頭不宜過多或互相交叉。</p>
+<h3>7. 控制文字量</h3>
+<p>資訊圖表中的文字應比文章更精簡。</p>
+<p>可遵循：</p>
+<ul>
+<li>一個區塊只表達一個重點</li>
+<li>標題盡量控制在一行</li>
+<li>說明文字使用短句</li>
+<li>長段落改成條列</li>
+<li>刪除重複資訊</li>
+<li>將數字與單位放在一起</li>
+</ul>
+<p>不佳：</p>
+<blockquote class="callout">
+<p>根據調查結果可以發現，在接受調查的學生當中，有百分之七十二的學生表示自己曾經使用過生成式人工智慧工具。</p>
+</blockquote>
+<p>較佳：</p>
+<blockquote class="callout">
+<p><strong>72% 學生曾使用生成式 AI</strong></p>
+</blockquote>
+<h3>8. 字體設計</h3>
+<p>建議一張資訊圖表使用一至兩種字型。</p>
+<p>可透過同一字型的不同粗細建立層級：</p>
+<ul>
+<li>主標題：粗體</li>
+<li>區塊標題：中粗體</li>
+<li>內文：一般字重</li>
+<li>資料來源：較小字級</li>
+</ul>
+<p>繁體中文常用字型包括：</p>
+<ul>
+<li>Noto Sans TC</li>
+<li>思源黑體</li>
+<li>微軟正黑體</li>
+<li>台北黑體</li>
+<li>jf open 粉圓</li>
+<li>Noto Serif TC</li>
+</ul>
+<p>應避免：</p>
+<ul>
+<li>使用過多藝術字型</li>
+<li>正文使用手寫字</li>
+<li>字級太小</li>
+<li>行距過窄</li>
+<li>文字壓在複雜圖片上</li>
+</ul>
+<h3>9. 色彩設計</h3>
+<p>建議採用：</p>
+<ul>
+<li>一個主色</li>
+<li>一至兩個輔助色</li>
+<li>中性色作為背景與文字色</li>
+<li>一個強調色標示重點</li>
+</ul>
+<p>色彩應具有固定語意，例如：</p>
+<ul>
+<li>綠色：正向、完成、環保</li>
+<li>紅色：警告、問題、下降</li>
+<li>藍色：資訊、科技、穩定</li>
+<li>黃色：提醒、注意</li>
+<li>灰色：背景、次要資訊</li>
+</ul>
+<p>不應只依靠顏色傳達意義，還要搭配文字、圖示、線條或形狀，以照顧色覺辨識困難的讀者。</p>
+<h3>10. 使用圖示與插圖</h3>
+<p>圖示應具備：</p>
+<ul>
+<li>風格一致</li>
+<li>線條粗細一致</li>
+<li>尺寸一致</li>
+<li>意義明確</li>
+<li>與文字內容相關</li>
+</ul>
+<p>不要在同一張圖中混合：</p>
+<ul>
+<li>寫實照片</li>
+<li>立體圖示</li>
+<li>扁平圖示</li>
+<li>手繪插畫</li>
+<li>不同風格的 Emoji</li>
+</ul>
+<p>除非這種混搭是刻意規劃的視覺策略。</p>
+<p>圖示最好搭配文字標籤，避免讀者猜測其意義。</p>
+<h3>11. 強調關鍵數據</h3>
+<p>重要數據可透過以下方法呈現：</p>
+<ul>
+<li>放大數字</li>
+<li>使用粗體</li>
+<li>使用強調色</li>
+<li>放在版面中央</li>
+<li>搭配簡短說明</li>
+<li>與其他數據形成對比</li>
+</ul>
+<p>例如：</p>
+<blockquote class="callout">
+<p><strong>3.5 倍</strong><br/>
+使用圖像搭配文字後的記憶提升幅度</p>
+</blockquote>
+<p>但若有五個以上大型數字同時競爭注意力，讀者仍會失去焦點。</p>
+<h3>12. 保持圖表比例正確</h3>
+<p>圖表必須避免視覺誤導。</p>
+<p>常見問題包括：</p>
+<ul>
+<li>長條圖縱軸不從零開始，誇大差異</li>
+<li>使用立體圖表造成面積誤判</li>
+<li>以圖示面積代替數值，但未依比例縮放</li>
+<li>圓餅圖比例加總不等於 100%</li>
+<li>不同圖表使用不同尺度卻未註明</li>
+</ul>
+<p>資料視覺化除了美觀，更需要誠實與準確。</p>
+<h3>13. 善用留白</h3>
+<p>留白不是浪費空間，而是區隔資訊、建立層級與降低壓力的重要工具。</p>
+<p>留白可用於：</p>
+<ul>
+<li>分隔不同主題</li>
+<li>突出核心數字</li>
+<li>提高文字可讀性</li>
+<li>讓版面產生節奏</li>
+<li>避免視覺擁擠</li>
+</ul>
+<p>當資訊圖表看起來太亂時，通常不是需要增加框線，而是需要刪除內容或增加留白。</p>
+<h3>14. 標示資料來源</h3>
+<p>資訊圖表應標示：</p>
+<ul>
+<li>資料來源</li>
+<li>調查時間</li>
+<li>樣本數</li>
+<li>統計單位</li>
+<li>更新日期</li>
+<li>製作者</li>
+<li>必要的方法說明</li>
+</ul>
+<p>例如：</p>
+<blockquote class="callout">
+<p>資料來源：校內學生問卷，2026 年 5 月，n＝328。</p>
+</blockquote>
+<p>若資料經過整理、推估或重新計算，也應加以說明。</p>
+</div></section><section class="chapter" data-index="5" data-title="五、資訊圖表的設計流程" id="chapter-5"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">05</span><span class="chapter-title">五、資訊圖表的設計流程</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<h3>第一步：定義問題</h3>
+<p>確定主題、目的、受眾與使用情境。</p>
+<h3>第二步：蒐集資料</h3>
+<p>取得可靠、相關且最新的資料。</p>
+<h3>第三步：整理資料</h3>
+<p>刪除重複資訊，分類並找出關鍵發現。</p>
+<h3>第四步：建立敘事</h3>
+<p>決定讀者應先看到什麼、最後理解什麼。</p>
+<h3>第五步：繪製草圖</h3>
+<p>先畫出標題、區塊、圖表和閱讀順序，不要急著處理色彩。</p>
+<h3>第六步：選擇視覺形式</h3>
+<p>根據內容選擇統計圖、流程圖、時間軸、比較表或地圖。</p>
+<h3>第七步：完成視覺設計</h3>
+<p>設定字體、色彩、圖示、間距與層級。</p>
+<h3>第八步：檢查與測試</h3>
+<p>確認資料正確、文字清楚、手機閱讀正常，並請他人試讀。</p>
+<h3>第九步：修正與輸出</h3>
+<p>依照使用平台輸出適合的尺寸與格式。</p>
+</div></section><section class="chapter" data-index="6" data-title="六、常見設計錯誤" id="chapter-6"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">06</span><span class="chapter-title">六、常見設計錯誤</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<h3>1. 把文章直接貼進圖表</h3>
+<p>資訊圖表不是圖像化的文章。長篇內容應先濃縮、分類與重組。</p>
+<h3>2. 色彩過多</h3>
+<p>顏色越多不代表越活潑，反而可能破壞分類與層級。</p>
+<h3>3. 圖示只是裝飾</h3>
+<p>無關的圖片會分散注意力，增加認知負荷。</p>
+<h3>4. 所有內容都被強調</h3>
+<p>當每段文字都加粗、放大或使用鮮豔色彩時，就沒有真正的重點。</p>
+<h3>5. 字級太小</h3>
+<p>設計者在大螢幕上製作時容易忽略手機或實際印刷尺寸。</p>
+<h3>6. 圖表類型選擇錯誤</h3>
+<p>例如用圓餅圖呈現時間變化，或用折線圖比較沒有順序的類別。</p>
+<h3>7. 資料缺乏脈絡</h3>
+<p>只有數字卻沒有時間、單位、樣本或比較基準，讀者無法正確解讀。</p>
+<h3>8. 版面缺乏一致性</h3>
+<p>字型、圖示風格、色彩與間距不一致，會使作品顯得零散。</p>
+<h3>9. 過度依賴 AI 生成內容</h3>
+<p>AI 可能產生錯誤資料、錯字、數字不一致或不正確圖示，完成後仍需人工查核。</p>
+</div></section><section class="chapter" data-index="7" data-title="七、教學用資訊圖表的設計原則" id="chapter-7"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">07</span><span class="chapter-title">七、教學用資訊圖表的設計原則</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<p>若使用於高中課程，建議採用「一圖一概念」原則。</p>
+<p>每張資訊圖表可以包含：</p>
+<ol>
+<li>一個明確主題</li>
+<li>三至五個核心概念</li>
+<li>一個生活案例</li>
+<li>一個流程或比較</li>
+<li>一項反思問題</li>
+<li>一個可採取的行動</li>
+</ol>
+<p>例如「資訊查證」資訊圖表可設計為：</p>
+<ul>
+<li>為什麼需要查證？</li>
+<li>查核資訊的五個步驟</li>
+<li>可疑訊息的常見特徵</li>
+<li>真實案例</li>
+<li>學生自我檢核問題</li>
+<li>查證工具與資料來源</li>
+</ul>
+<p>如此不只傳遞知識，也能引導學生思考與實際操作。</p>
+</div></section><section class="chapter" data-index="8" data-title="八、資訊圖表完成檢核表" id="chapter-8"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">08</span><span class="chapter-title">八、資訊圖表完成檢核表</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<p>完成後可檢查以下問題：</p>
+<h3>內容</h3>
+<ul>
+<li>核心訊息是否能用一句話說明？</li>
+<li>資料是否正確且有來源？</li>
+<li>是否刪除了不必要的內容？</li>
+<li>圖表是否忠實呈現數據？</li>
+</ul>
+<h3>結構</h3>
+<ul>
+<li>閱讀順序是否清楚？</li>
+<li>內容是否分成合理區塊？</li>
+<li>每個區塊是否只有一個主要概念？</li>
+<li>標題與內文層級是否明確？</li>
+</ul>
+<h3>視覺</h3>
+<ul>
+<li>色彩是否具有一致意義？</li>
+<li>字體是否容易閱讀？</li>
+<li>圖示風格是否一致？</li>
+<li>留白是否足夠？</li>
+<li>關鍵資訊是否最醒目？</li>
+</ul>
+<h3>使用情境</h3>
+<ul>
+<li>手機上是否看得清楚？</li>
+<li>投影時字體是否足夠大？</li>
+<li>黑白列印後是否仍能辨識？</li>
+<li>色覺辨識困難者是否能理解？</li>
+<li>資料來源是否清楚可見？</li>
+</ul>
+</div></section><section class="chapter" data-index="9" data-title="九、資訊圖表的核心公式" id="chapter-9"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">09</span><span class="chapter-title">九、資訊圖表的核心公式</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<p>可以將優良資訊圖表概括為：</p>
+<blockquote class="callout">
+<p><strong>資訊圖表品質＝正確資料 × 清楚結構 × 適當視覺 × 明確目的</strong></p>
+</blockquote>
+<p>只要其中一項接近零，整體效果就會大幅降低。</p>
+<p>設計時應先問「讀者需要理解什麼」，再思考「要畫成什麼樣子」。真正有效的資訊圖表，不是看起來最華麗的作品，而是能讓讀者在最短時間內，正確掌握最重要訊息的作品。</p>
+</div></section><section class="chapter" data-index="10" data-title="十、進階資訊圖表設計理論" id="chapter-10"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">10</span><span class="chapter-title">十、進階資訊圖表設計理論</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<h3>1. 訊息優先，而不是形式優先</h3>
+<p>設計資訊圖表時，常見錯誤是先決定「我要做圓餅圖、時間軸或流程圖」，再想辦法把資料塞進去。</p>
+<p>較合理的順序應該是：</p>
+<ol>
+<li>找出核心問題</li>
+<li>確認讀者需要知道什麼</li>
+<li>判斷資料之間的關係</li>
+<li>選擇最適合的視覺形式</li>
+<li>最後才決定風格與裝飾</li>
+</ol>
+<p>換句話說，資訊圖表不是先選模板，而是先理解內容。</p>
+<p>例如：</p>
+<ul>
+<li>資料重點是「誰最多」：使用長條圖</li>
+<li>資料重點是「如何改變」：使用折線圖</li>
+<li>資料重點是「如何進行」：使用流程圖</li>
+<li>資料重點是「彼此差異」：使用比較圖</li>
+<li>資料重點是「概念層次」：使用階層圖</li>
+<li>資料重點是「發展順序」：使用時間軸</li>
+</ul>
+<h3>2. 視覺編碼 Visual Encoding</h3>
+<p>視覺編碼是將資料轉換成可被觀看的圖像特徵。</p>
+<p>常見視覺編碼包括：</p>
+<ul>
+<li>位置</li>
+<li>長度</li>
+<li>角度</li>
+<li>面積</li>
+<li>顏色</li>
+<li>明暗</li>
+<li>形狀</li>
+<li>方向</li>
+<li>數量</li>
+<li>圖示</li>
+</ul>
+<p>不同視覺編碼的辨識準確度並不相同。</p>
+<p>一般而言，讀者最容易準確比較的是：</p>
+<ol>
+<li>相同基準線上的位置</li>
+<li>長度</li>
+<li>角度</li>
+<li>面積</li>
+<li>顏色深淺</li>
+<li>圖示數量</li>
+</ol>
+<p>因此，若需要精確比較數值，長條圖通常比圓餅圖更適合。</p>
+<p>例如比較四個班級的平均成績：</p>
+<ul>
+<li>長條圖可以直接比較高度</li>
+<li>圓餅圖需要比較角度與面積</li>
+<li>圖示陣列則需要逐一計算</li>
+</ul>
+<p>設計者應根據「是否需要精確比較」來選擇視覺編碼。</p>
+<h3>3. 訊號與雜訊</h3>
+<p>資訊圖表中的元素可以分為：</p>
+<h4>訊號</h4>
+<p>真正有助於理解的內容，例如：</p>
+<ul>
+<li>關鍵數據</li>
+<li>圖表</li>
+<li>標題</li>
+<li>標籤</li>
+<li>比較基準</li>
+<li>資料來源</li>
+</ul>
+<h4>雜訊</h4>
+<p>對理解幫助不大，甚至可能造成干擾的內容，例如：</p>
+<ul>
+<li>過度裝飾</li>
+<li>不必要的陰影</li>
+<li>複雜背景</li>
+<li>重複圖示</li>
+<li>過多框線</li>
+<li>與主題無關的照片</li>
+</ul>
+<p>設計目標不是完全去除所有裝飾，而是提高「訊號與雜訊的比例」。</p>
+<p>可用以下問題檢查：</p>
+<blockquote class="callout">
+<p>如果刪除這個元素，讀者是否仍能正確理解內容？</p>
+</blockquote>
+<p>若答案是「可以」，就應考慮刪除、縮小或弱化它。</p>
+<h3>4. 語意一致性</h3>
+<p>資訊圖表中的顏色、圖示與位置必須保持一致意義。</p>
+<p>例如：</p>
+<ul>
+<li>綠色始終代表完成</li>
+<li>紅色始終代表風險</li>
+<li>藍色始終代表資料</li>
+<li>虛線始終代表預測</li>
+<li>實線始終代表實際結果</li>
+</ul>
+<p>不宜在同一張圖中：</p>
+<ul>
+<li>前半段紅色代表問題</li>
+<li>後半段紅色卻代表第一名</li>
+<li>某處圓形代表學生</li>
+<li>另一處圓形又代表教師</li>
+</ul>
+<p>語意不一致會迫使讀者重新解讀視覺符號，增加認知負荷。</p>
+<h3>5. 空間隱喻</h3>
+<p>人們會自然將空間位置理解為某種意義，例如：</p>
+<ul>
+<li>上方：較高、較重要、較進階</li>
+<li>下方：基礎、較低、結果</li>
+<li>左方：開始、過去、原因</li>
+<li>右方：結束、未來、結果</li>
+<li>中央：核心、焦點</li>
+<li>外圍：延伸、補充</li>
+<li>向上箭頭：成長</li>
+<li>向下箭頭：下降</li>
+</ul>
+<p>因此，資訊圖表的空間安排應符合讀者直覺。</p>
+<p>例如時間軸通常由左至右，流程通常由上至下，不應無故反轉。</p>
+<h3>6. 外部認知 External Cognition</h3>
+<p>資訊圖表可以將原本需要在腦中記憶與計算的內容，轉移到外部視覺空間中。</p>
+<p>例如比較三種研究方法時，若只用文字敘述，讀者必須記住每一種方法的特點，再進行比較。</p>
+<p>若改成比較表，讀者可以直接從版面中查看：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>比較面向</th>
+<th>問卷調查</th>
+<th>訪談</th>
+<th>實驗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>資料形式</td>
+<td>數量資料</td>
+<td>深度文字</td>
+<td>控制變因</td>
+</tr>
+<tr>
+<td>優點</td>
+<td>樣本多</td>
+<td>內容深入</td>
+<td>因果較清楚</td>
+</tr>
+<tr>
+<td>限制</td>
+<td>深度較低</td>
+<td>耗時</td>
+<td>情境較人工</td>
+</tr>
+</tbody>
+</table></div>
+<p>這種設計降低了工作記憶的負擔，也提高比較效率。</p>
+</div></section><section class="chapter" data-index="11" data-title="十一、資訊圖表的構圖方法" id="chapter-11"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">11</span><span class="chapter-title">十一、資訊圖表的構圖方法</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<h3>1. 單一焦點構圖</h3>
+<p>將最重要的數字或概念置於中央，其他資訊圍繞核心展開。</p>
+<p>適合：</p>
+<ul>
+<li>核心數據</li>
+<li>宣導海報</li>
+<li>單一議題介紹</li>
+<li>概念解釋</li>
+</ul>
+<p>例如：</p>
+<p>中央放置：</p>
+<blockquote class="callout">
+<p>72% 高中生曾使用生成式 AI</p>
+</blockquote>
+<p>周圍再配置：</p>
+<ul>
+<li>使用目的</li>
+<li>常用工具</li>
+<li>主要困難</li>
+<li>查證習慣</li>
+</ul>
+<h3>2. 上下分層構圖</h3>
+<p>由上至下依序安排：</p>
+<ol>
+<li>主標題</li>
+<li>背景說明</li>
+<li>核心資料</li>
+<li>分析結果</li>
+<li>結論</li>
+<li>行動建議</li>
+</ol>
+<p>這是直式資訊圖表最常使用的結構，特別適合：</p>
+<ul>
+<li>A4 海報</li>
+<li>手機長圖</li>
+<li>教學講義</li>
+<li>社群貼文</li>
+</ul>
+<h3>3. 左右比較構圖</h3>
+<p>將兩個主題分別放在左右兩側，中間設置比較軸。</p>
+<p>適合：</p>
+<ul>
+<li>優點與缺點</li>
+<li>過去與現在</li>
+<li>傳統方法與新方法</li>
+<li>正確與錯誤</li>
+<li>A 方案與 B 方案</li>
+</ul>
+<p>設計時應維持：</p>
+<ul>
+<li>欄寬一致</li>
+<li>標題位置一致</li>
+<li>比較項目對齊</li>
+<li>圖示尺寸一致</li>
+</ul>
+<h3>4. 放射式構圖</h3>
+<p>以核心概念為中心，向外連接各個子概念。</p>
+<p>適合：</p>
+<ul>
+<li>心智圖</li>
+<li>核心素養</li>
+<li>主題分類</li>
+<li>概念關聯</li>
+<li>生態系統</li>
+</ul>
+<p>放射式構圖適合呈現「關係」，但不適合表現明確的先後順序。</p>
+<h3>5. 模組卡片式構圖</h3>
+<p>將內容拆成多個獨立卡片，每張卡片呈現一個概念。</p>
+<p>適合：</p>
+<ul>
+<li>多項重點</li>
+<li>工具介紹</li>
+<li>步驟說明</li>
+<li>課程摘要</li>
+<li>儀表板</li>
+</ul>
+<p>卡片式設計要注意，不要讓所有卡片都長得完全一樣，否則重要資訊不容易突出。</p>
+<p>可以透過：</p>
+<ul>
+<li>尺寸差異</li>
+<li>標題層級</li>
+<li>強調色</li>
+<li>主卡片與次卡片</li>
+</ul>
+<p>建立視覺層次。</p>
+<h3>6. 路徑式構圖</h3>
+<p>利用線條、箭頭或道路，引導讀者依序閱讀。</p>
+<p>適合：</p>
+<ul>
+<li>學習歷程</li>
+<li>生涯規劃</li>
+<li>研究流程</li>
+<li>闖關活動</li>
+<li>問題解決步驟</li>
+</ul>
+<p>路徑應簡潔，不宜過度彎曲或交叉。</p>
+</div></section><section class="chapter" data-index="12" data-title="十二、版面尺寸與媒介設計" id="chapter-12"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">12</span><span class="chapter-title">十二、版面尺寸與媒介設計</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<h3>1. A4 直式資訊圖表</h3>
+<p>適合：</p>
+<ul>
+<li>教學講義</li>
+<li>校園海報</li>
+<li>學習單</li>
+<li>報告附件</li>
+<li>列印展示</li>
+</ul>
+<p>建議結構：</p>
+<ul>
+<li>上方 15%：標題與導言</li>
+<li>中間 70%：主要內容</li>
+<li>下方 15%：結論與資料來源</li>
+</ul>
+<p>列印時應注意：</p>
+<ul>
+<li>正文字級不宜低於 10 至 11 點</li>
+<li>重要標題可使用 24 至 36 點</li>
+<li>保留適當出血與頁面邊界</li>
+<li>避免使用過淡的顏色</li>
+<li>確認黑白列印仍可辨識</li>
+</ul>
+<h3>2. 16:9 簡報型資訊圖表</h3>
+<p>適合：</p>
+<ul>
+<li>投影簡報</li>
+<li>課堂說明</li>
+<li>成果發表</li>
+<li>會議報告</li>
+</ul>
+<p>設計原則：</p>
+<ul>
+<li>一頁只呈現一個核心訊息</li>
+<li>避免放入完整文章</li>
+<li>字體應考慮後排閱讀</li>
+<li>重要數字應放大</li>
+<li>圖表標籤應直接標示</li>
+<li>不要將資料來源縮到無法辨識</li>
+</ul>
+<p>簡報資訊圖表與海報不同，觀看時間通常較短，因此內容必須更精簡。</p>
+<h3>3. 3:2 橫式資訊圖表</h3>
+<p>適合：</p>
+<ul>
+<li>教學圖卡</li>
+<li>部落格首圖</li>
+<li>網頁內容圖</li>
+<li>社群分享</li>
+<li>專題展示</li>
+</ul>
+<p>建議採用：</p>
+<ul>
+<li>左圖右文</li>
+<li>左文右圖</li>
+<li>三欄式</li>
+<li>中央主題加兩側說明</li>
+<li>上方標題加下方流程</li>
+</ul>
+<h3>4. 9:16 直式資訊圖表</h3>
+<p>適合：</p>
+<ul>
+<li>手機瀏覽</li>
+<li>限時動態</li>
+<li>短影音封面</li>
+<li>直式教學圖卡</li>
+</ul>
+<p>設計時應注意：</p>
+<ul>
+<li>核心標題放在上方安全區</li>
+<li>文字不宜過密</li>
+<li>每一個畫面只放少量資訊</li>
+<li>重要內容置於中央</li>
+<li>下方避免放置過多細節</li>
+<li>字級需比桌面版更大</li>
+</ul>
+<h3>5. 響應式網頁資訊圖表</h3>
+<p>資訊圖表若放在網頁中，不應只是一張固定圖片，而可以設計成響應式模組。</p>
+<p>桌面版可使用：</p>
+<ul>
+<li>多欄布局</li>
+<li>左右比較</li>
+<li>大型圖表</li>
+<li>滑鼠懸停提示</li>
+</ul>
+<p>手機版則應改成：</p>
+<ul>
+<li>單欄排列</li>
+<li>垂直閱讀</li>
+<li>較大按鈕</li>
+<li>簡化圖表</li>
+<li>可點擊展開內容</li>
+</ul>
+<p>響應式設計並不是將整張圖縮小，而是重新安排資訊結構。</p>
+</div></section><section class="chapter" data-index="13" data-title="十三、不同圖表的設計技巧" id="chapter-13"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">13</span><span class="chapter-title">十三、不同圖表的設計技巧</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<h3>1. 長條圖</h3>
+<p>適合比較不同類別的數量。</p>
+<p>設計原則：</p>
+<ul>
+<li>基準線通常從零開始</li>
+<li>類別較多時使用水平長條圖</li>
+<li>依數值高低排序</li>
+<li>直接標示數值</li>
+<li>刪除不必要格線</li>
+<li>避免使用立體效果</li>
+</ul>
+<p>不建議：</p>
+<ul>
+<li>每根長條使用不同鮮豔顏色</li>
+<li>類別順序毫無邏輯</li>
+<li>使用圖案填滿長條</li>
+<li>標籤太長卻仍使用直式長條圖</li>
+</ul>
+<h3>2. 折線圖</h3>
+<p>適合呈現時間變化與趨勢。</p>
+<p>設計原則：</p>
+<ul>
+<li>時間軸保持連續</li>
+<li>線條數量不宜過多</li>
+<li>在重要轉折點加註說明</li>
+<li>同時呈現實際值與趨勢時應清楚區分</li>
+<li>避免使用太多資料標籤</li>
+</ul>
+<p>折線圖主要看趨勢，不需要每個點都放上大字數值。</p>
+<h3>3. 圓餅圖</h3>
+<p>適合呈現少量類別的整體占比。</p>
+<p>設計原則：</p>
+<ul>
+<li>類別不宜超過五至六個</li>
+<li>總和必須具有意義</li>
+<li>比例總和應為 100%</li>
+<li>將最大區塊放在容易閱讀的位置</li>
+<li>直接標示名稱與比例</li>
+<li>類別差距太小時改用長條圖</li>
+</ul>
+<p>應避免：</p>
+<ul>
+<li>立體圓餅圖</li>
+<li>爆炸式分離過多區塊</li>
+<li>使用過多相近色</li>
+<li>比較多張不同大小的圓餅圖</li>
+</ul>
+<h3>4. 散布圖</h3>
+<p>適合呈現兩個數值變項之間的關係。</p>
+<p>例如：</p>
+<ul>
+<li>閱讀時間與成績</li>
+<li>運動時間與心率</li>
+<li>價格與評分</li>
+<li>使用次數與滿意度</li>
+</ul>
+<p>設計時應：</p>
+<ul>
+<li>標示 X 軸與 Y 軸單位</li>
+<li>說明每一個點代表什麼</li>
+<li>必要時加入趨勢線</li>
+<li>標記異常值</li>
+<li>避免將相關誤解為因果</li>
+</ul>
+<h3>5. 雷達圖</h3>
+<p>適合比較少量對象在多個面向上的表現。</p>
+<p>例如比較三種 AI 工具的：</p>
+<ul>
+<li>易用性</li>
+<li>正確性</li>
+<li>速度</li>
+<li>創意</li>
+<li>格式能力</li>
+</ul>
+<p>限制是面向過多時容易混亂，通常不宜超過六至八個維度。</p>
+<p>若需要精確比較，分組長條圖可能更清楚。</p>
+<h3>6. 象形圖 Pictogram</h3>
+<p>使用重複圖示代表數量。</p>
+<p>例如：</p>
+<ul>
+<li>10 個人物圖示中有 7 個上色，表示 70%</li>
+<li>每一個書本圖示代表 100 本書</li>
+</ul>
+<p>優點是直觀、親切，適合教學與大眾傳播。</p>
+<p>缺點是精確度較低，因此應搭配數字標示。</p>
+<h3>7. 熱圖 Heatmap</h3>
+<p>利用顏色深淺顯示數值高低。</p>
+<p>適合：</p>
+<ul>
+<li>課表使用狀況</li>
+<li>網站點擊位置</li>
+<li>每日借閱量</li>
+<li>月份與時段分析</li>
+<li>學習表現矩陣</li>
+</ul>
+<p>應搭配清楚圖例，並避免使用難以區辨的色階。</p>
+</div></section><section class="chapter" data-index="14" data-title="十四、圖示系統的建立方法" id="chapter-14"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">14</span><span class="chapter-title">十四、圖示系統的建立方法</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<h3>1. 設定圖示風格</h3>
+<p>可選擇：</p>
+<ul>
+<li>線性圖示</li>
+<li>填色圖示</li>
+<li>扁平圖示</li>
+<li>手繪圖示</li>
+<li>幾何圖示</li>
+<li>立體圖示</li>
+</ul>
+<p>一張資訊圖表原則上應使用同一套風格。</p>
+<h3>2. 統一圖示規格</h3>
+<p>應統一：</p>
+<ul>
+<li>線條粗細</li>
+<li>圓角程度</li>
+<li>視覺大小</li>
+<li>色彩規則</li>
+<li>外框與填色方式</li>
+<li>陰影方向</li>
+</ul>
+<p>即使圖示的實際尺寸相同，視覺重量仍可能不同，因此要以「看起來同樣大」為準。</p>
+<h3>3. 圖示不等於文字</h3>
+<p>有些概念不容易單靠圖示表達，例如：</p>
+<ul>
+<li>批判思考</li>
+<li>資訊倫理</li>
+<li>認知偏誤</li>
+<li>媒體素養</li>
+</ul>
+<p>此時應採用：</p>
+<blockquote class="callout">
+<p>圖示＋文字標籤</p>
+</blockquote>
+<p>而不是期待讀者自行猜測。</p>
+</div></section><section class="chapter" data-index="15" data-title="十五、資訊圖表中的文字寫作" id="chapter-15"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">15</span><span class="chapter-title">十五、資訊圖表中的文字寫作</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<h3>1. 主標題</h3>
+<p>主標題應簡短、明確，並能說明核心主題。</p>
+<p>一般型標題：</p>
+<blockquote class="callout">
+<p>高中生生成式 AI 使用調查</p>
+</blockquote>
+<p>結論型標題：</p>
+<blockquote class="callout">
+<p>七成高中生使用生成式 AI，但查證習慣仍不足</p>
+</blockquote>
+<p>結論型標題通常更具有資訊價值。</p>
+<h3>2. 副標題</h3>
+<p>副標題可補充：</p>
+<ul>
+<li>調查對象</li>
+<li>時間範圍</li>
+<li>研究方法</li>
+<li>閱讀指引</li>
+</ul>
+<p>例如：</p>
+<blockquote class="callout">
+<p>以本校 328 名學生為對象，分析使用工具、目的與查證行為。</p>
+</blockquote>
+<h3>3. 區塊標題</h3>
+<p>區塊標題應直接說明內容，不要過度抽象。</p>
+<p>較不清楚：</p>
+<blockquote class="callout">
+<p>我們看到了什麼？</p>
+</blockquote>
+<p>較清楚：</p>
+<blockquote class="callout">
+<p>學生最常使用 AI 完成哪些工作？</p>
+</blockquote>
+<h3>4. 圖表註解</h3>
+<p>註解應用於解釋：</p>
+<ul>
+<li>異常值</li>
+<li>重要轉折</li>
+<li>特殊事件</li>
+<li>資料限制</li>
+<li>計算方式</li>
+</ul>
+<p>註解應靠近相關資料，而不是全部集中在底部。</p>
+<h3>5. 行動文字</h3>
+<p>資訊圖表最後可加入明確行動，例如：</p>
+<ul>
+<li>查證後再分享</li>
+<li>掃描 QR Code 查看完整報告</li>
+<li>完成三題自我檢核</li>
+<li>選擇一項行動開始執行</li>
+<li>與同學討論你的判斷依據</li>
+</ul>
+<p>行動文字應具體，而不是只寫「一起努力」。</p>
+</div></section><section class="chapter" data-index="16" data-title="十六、色彩系統的進階運用" id="chapter-16"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">16</span><span class="chapter-title">十六、色彩系統的進階運用</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<h3>1. 類別色彩</h3>
+<p>不同顏色代表不同類別。</p>
+<p>例如：</p>
+<ul>
+<li>人文：橘色</li>
+<li>科學：藍色</li>
+<li>藝術：紫色</li>
+<li>社會：綠色</li>
+</ul>
+<p>適合分類資料，但顏色數量不宜過多。</p>
+<h3>2. 順序色彩</h3>
+<p>同一色相由淺至深代表數值高低。</p>
+<p>例如：</p>
+<ul>
+<li>淺藍：低</li>
+<li>中藍：中</li>
+<li>深藍：高</li>
+</ul>
+<p>適合地圖、熱圖與程度資料。</p>
+<h3>3. 雙向色彩</h3>
+<p>以中間值為中心，兩端使用不同色系。</p>
+<p>例如：</p>
+<ul>
+<li>藍色：低於平均</li>
+<li>灰色：接近平均</li>
+<li>紅色：高於平均</li>
+</ul>
+<p>適合：</p>
+<ul>
+<li>正負變化</li>
+<li>支持與反對</li>
+<li>增加與減少</li>
+<li>高於或低於基準</li>
+</ul>
+<h3>4. 語意色彩</h3>
+<p>使用具文化與心理意義的顏色。</p>
+<p>但應注意，不同文化對色彩的理解可能不同。</p>
+<p>例如紅色在某些情境代表：</p>
+<ul>
+<li>危險</li>
+<li>錯誤</li>
+<li>熱情</li>
+<li>喜慶</li>
+<li>重要</li>
+</ul>
+<p>因此，顏色需要搭配文字與情境判斷。</p>
+<h3>5. 色彩對比</h3>
+<p>文字與背景必須有足夠明暗對比。</p>
+<p>應避免：</p>
+<ul>
+<li>黃字配白底</li>
+<li>淺灰字配白底</li>
+<li>紅字配綠底</li>
+<li>藍字配紫底</li>
+<li>彩色文字壓在複雜照片上</li>
+</ul>
+<p>若文字放在圖片上，可增加：</p>
+<ul>
+<li>半透明色塊</li>
+<li>純色底板</li>
+<li>陰影</li>
+<li>模糊背景</li>
+<li>局部暗化</li>
+</ul>
+</div></section><section class="chapter" data-index="17" data-title="十七、資訊圖表的無障礙設計" id="chapter-17"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">17</span><span class="chapter-title">十七、資訊圖表的無障礙設計</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<h3>1. 不只依賴顏色</h3>
+<p>顏色之外，也應搭配：</p>
+<ul>
+<li>標籤</li>
+<li>圖案</li>
+<li>線條樣式</li>
+<li>圖示</li>
+<li>位置</li>
+<li>數值</li>
+</ul>
+<p>例如折線圖可使用：</p>
+<ul>
+<li>實線</li>
+<li>虛線</li>
+<li>點線</li>
+<li>不同資料點形狀</li>
+</ul>
+<h3>2. 使用足夠字級</h3>
+<p>行動裝置上的正文建議至少接近一般網頁正文大小。</p>
+<p>投影版則應考慮教室後排是否可讀。</p>
+<h3>3. 提供替代文字</h3>
+<p>網頁資訊圖表應提供：</p>
+<ul>
+<li>圖像替代文字</li>
+<li>圖表摘要</li>
+<li>資料表</li>
+<li>文字版結論</li>
+</ul>
+<p>替代文字不需要描述所有裝飾，而應說明圖像傳達的核心內容。</p>
+<p>例如：</p>
+<blockquote class="callout">
+<p>長條圖顯示，學生最常使用生成式 AI 進行資料整理，占 68%；其次為內容摘要，占 54%。</p>
+</blockquote>
+<h3>4. 避免過度動畫</h3>
+<p>動畫應協助理解，而不是只為吸引注意。</p>
+<p>適合的動畫：</p>
+<ul>
+<li>逐步呈現流程</li>
+<li>強調資料變化</li>
+<li>顯示操作結果</li>
+<li>展開補充說明</li>
+</ul>
+<p>不適合的動畫：</p>
+<ul>
+<li>持續閃爍</li>
+<li>無限跳動</li>
+<li>大量旋轉</li>
+<li>文字快速移動</li>
+<li>背景持續變化</li>
+</ul>
+</div></section><section class="chapter" data-index="18" data-title="十八、資訊圖表中的互動設計" id="chapter-18"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">18</span><span class="chapter-title">十八、資訊圖表中的互動設計</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<p>互動式資訊圖表可讓讀者主動探索資料。</p>
+<h3>1. 篩選</h3>
+<p>讓使用者依條件查看資料，例如：</p>
+<ul>
+<li>年級</li>
+<li>年度</li>
+<li>類別</li>
+<li>地區</li>
+<li>性別</li>
+<li>主題</li>
+</ul>
+<h3>2. 滑鼠懸停或點擊提示</h3>
+<p>當使用者移到圖表元素上時，顯示：</p>
+<ul>
+<li>完整數值</li>
+<li>百分比</li>
+<li>說明</li>
+<li>資料來源</li>
+<li>補充內容</li>
+</ul>
+<p>手機沒有滑鼠懸停，因此也應支援點擊操作。</p>
+<h3>3. 展開與收合</h3>
+<p>先呈現核心訊息，再讓讀者自行展開詳細資料。</p>
+<p>這種做法稱為「漸進式揭露」，可以降低初始資訊量。</p>
+<h3>4. 動態比較</h3>
+<p>讓使用者選擇兩個或多個對象進行比較，例如：</p>
+<ul>
+<li>不同年度</li>
+<li>不同學校</li>
+<li>不同 AI 工具</li>
+<li>不同研究方法</li>
+<li>不同地區</li>
+</ul>
+<h3>5. 情境模擬</h3>
+<p>讓使用者調整參數，觀察結果變化。</p>
+<p>例如：</p>
+<ul>
+<li>改變每週閱讀時間，估算全年閱讀量</li>
+<li>調整預算比例，觀察支出結構</li>
+<li>改變碳排放行為，觀察減碳結果</li>
+<li>選擇不同研究方法，查看優缺點</li>
+</ul>
+<h3>6. 即時回饋</h3>
+<p>互動後應立即顯示結果，例如：</p>
+<ul>
+<li>答對或答錯</li>
+<li>完成百分比</li>
+<li>推薦下一步</li>
+<li>風險提醒</li>
+<li>學習建議</li>
+</ul>
+</div></section><section class="chapter" data-index="19" data-title="十九、資訊圖表與資料故事" id="chapter-19"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">19</span><span class="chapter-title">十九、資訊圖表與資料故事</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<h3>1. 找出故事主角</h3>
+<p>資料故事中的主角可能是：</p>
+<ul>
+<li>一群學生</li>
+<li>一所學校</li>
+<li>一項政策</li>
+<li>一個社會問題</li>
+<li>一段歷史</li>
+<li>一個科學現象</li>
+</ul>
+<h3>2. 建立問題</h3>
+<p>故事需要一個值得探究的問題，例如：</p>
+<ul>
+<li>為什麼圖書借閱量逐年下降？</li>
+<li>哪些書最受高中生歡迎？</li>
+<li>學生使用 AI 時最常遇到什麼問題？</li>
+<li>哪一個時段圖書館使用率最高？</li>
+</ul>
+<h3>3. 呈現轉折</h3>
+<p>好的資料故事通常具有轉折，例如：</p>
+<blockquote class="callout">
+<p>整體借閱量下降，但自然科學類書籍的借閱量卻上升。</p>
+</blockquote>
+<p>這種反差比單純列出全部數據更容易引起注意。</p>
+<h3>4. 提出解釋</h3>
+<p>資料只能顯示現象，不一定能直接證明原因。</p>
+<p>因此應清楚區分：</p>
+<ul>
+<li>資料顯示的事實</li>
+<li>可能的解釋</li>
+<li>尚待驗證的假設</li>
+</ul>
+<p>例如：</p>
+<blockquote class="callout">
+<p>高一學生借閱量較高，可能與新生閱讀推廣活動有關，但仍需要進一步訪談確認。</p>
+</blockquote>
+<h3>5. 引導行動</h3>
+<p>資料故事的最後應回到實際決策。</p>
+<p>例如：</p>
+<ul>
+<li>增加熱門類別的採購</li>
+<li>調整圖書館開放時段</li>
+<li>設計閱讀推廣活動</li>
+<li>加強 AI 資訊查證課程</li>
+<li>建立學生學習支持措施</li>
+</ul>
+</div></section><section class="chapter" data-index="20" data-title="二十、AI 輔助資訊圖表設計" id="chapter-20"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">20</span><span class="chapter-title">二十、AI 輔助資訊圖表設計</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<p>生成式 AI 可以協助資訊圖表設計，但不應完全取代資料查核與人工判斷。</p>
+<h3>1. AI 可以協助的工作</h3>
+<h4>內容整理</h4>
+<ul>
+<li>摘要長篇資料</li>
+<li>擷取關鍵數據</li>
+<li>將文章轉成條列</li>
+<li>產生標題與副標題</li>
+<li>建立資訊架構</li>
+</ul>
+<h4>視覺規劃</h4>
+<ul>
+<li>建議圖表類型</li>
+<li>設計閱讀動線</li>
+<li>產生色彩方案</li>
+<li>建議版面比例</li>
+<li>建立草圖與分鏡</li>
+</ul>
+<h4>圖像製作</h4>
+<ul>
+<li>產生主題插圖</li>
+<li>製作情境圖</li>
+<li>設計背景</li>
+<li>建立圖示概念</li>
+<li>產生視覺風格參考</li>
+</ul>
+<h4>品質檢查</h4>
+<ul>
+<li>檢查文字是否過長</li>
+<li>找出重複資訊</li>
+<li>檢查層級是否清楚</li>
+<li>提供可讀性建議</li>
+<li>產生替代文字</li>
+</ul>
+<h3>2. AI 使用風險</h3>
+<h4>資料錯誤</h4>
+<p>AI 可能生成不存在的數據、研究或來源。</p>
+<h4>圖中文字錯誤</h4>
+<p>圖像生成工具可能出現：</p>
+<ul>
+<li>錯字</li>
+<li>缺字</li>
+<li>異體字</li>
+<li>英文字母混亂</li>
+<li>數值不一致</li>
+</ul>
+<h4>視覺誤導</h4>
+<p>AI 可能產生比例不正確的圖表，例如：</p>
+<ul>
+<li>50% 看起來比 80% 大</li>
+<li>長條高度與數字不一致</li>
+<li>圓餅圖比例錯誤</li>
+<li>圖示數量與數值不符</li>
+</ul>
+<h4>風格不一致</h4>
+<p>不同次生成的圖示、人物或場景可能無法保持一致。</p>
+<h4>版權與來源</h4>
+<p>使用 AI 圖像、照片與資料時，仍應確認使用條款與資料來源。</p>
+<h3>3. 建議的 AI 工作流程</h3>
+<ol>
+<li>人工確定主題與目的</li>
+<li>蒐集可靠資料</li>
+<li>使用 AI 整理內容</li>
+<li>人工查核數據與來源</li>
+<li>使用 AI 建議資訊架構</li>
+<li>選擇適合的圖表</li>
+<li>產生初步視覺稿</li>
+<li>人工修正文字與比例</li>
+<li>進行可讀性測試</li>
+<li>完成輸出與標示來源</li>
+</ol>
+<h3>4. AI 提示詞結構</h3>
+<p>可使用以下結構：</p>
+<blockquote class="callout">
+<p>角色＋受眾＋主題＋目標＋內容＋視覺形式＋風格＋版面＋限制條件＋輸出格式</p>
+</blockquote>
+<p>例如：</p>
+<blockquote class="callout">
+<p>你是一位高中教育與資訊圖表設計專家。請為高中生設計一張「生成式 AI 資訊查證五步驟」資訊圖表。內容包含停止轉傳、確認來源、交叉查證、檢查日期、判斷證據。使用五步驟流程圖，明亮現代風格，繁體中文，3:2 橫式版面。每一步包含標題、簡短說明與一致風格圖示，避免長篇文字，確保字體清楚易讀。</p>
+</blockquote>
+</div></section><section class="chapter" data-index="21" data-title="二十一、資訊圖表品質評量規準" id="chapter-21"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">21</span><span class="chapter-title">二十一、資訊圖表品質評量規準</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<p>可以使用五個面向進行評量。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>評量面向</th>
+<th>評量重點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>資訊正確性</td>
+<td>資料、數字、文字與來源是否正確</td>
+</tr>
+<tr>
+<td>結構清晰度</td>
+<td>閱讀順序、分類與層級是否明確</td>
+</tr>
+<tr>
+<td>視覺表現</td>
+<td>色彩、字體、圖示與版面是否一致</td>
+</tr>
+<tr>
+<td>溝通效果</td>
+<td>是否能快速理解核心訊息</td>
+</tr>
+<tr>
+<td>使用適切性</td>
+<td>是否適合受眾、媒介與閱讀情境</td>
+</tr>
+</tbody>
+</table></div>
+<h3>四級評量示例</h3>
+<h4>4 級：優良</h4>
+<ul>
+<li>核心訊息明確</li>
+<li>資料完整且正確</li>
+<li>圖表選擇適切</li>
+<li>版面層級清楚</li>
+<li>視覺風格一致</li>
+<li>讀者能快速理解並採取行動</li>
+</ul>
+<h4>3 級：良好</h4>
+<ul>
+<li>大部分資訊正確</li>
+<li>結構大致清楚</li>
+<li>少數元素略顯擁擠</li>
+<li>視覺風格基本一致</li>
+<li>核心內容可以理解</li>
+</ul>
+<h4>2 級：待改進</h4>
+<ul>
+<li>重點不夠明確</li>
+<li>資料缺少來源</li>
+<li>版面較混亂</li>
+<li>圖表形式不完全適合</li>
+<li>文字量過多或字級偏小</li>
+</ul>
+<h4>1 級：不足</h4>
+<ul>
+<li>資訊錯誤或缺漏</li>
+<li>閱讀順序不明</li>
+<li>圖表造成誤導</li>
+<li>視覺元素缺乏一致性</li>
+<li>難以理解核心訊息</li>
+</ul>
+</div></section><section class="chapter" data-index="22" data-title="二十二、學生資訊圖表實作活動" id="chapter-22"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">22</span><span class="chapter-title">二十二、學生資訊圖表實作活動</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<h3>活動一：將文章轉成資訊圖表</h3>
+<h4>任務</h4>
+<p>選擇一篇約 500 至 800 字的文章，將內容轉換成一張資訊圖表。</p>
+<h4>步驟</h4>
+<ol>
+<li>找出文章主旨</li>
+<li>擷取五個核心重點</li>
+<li>刪除重複與次要內容</li>
+<li>決定圖表類型</li>
+<li>繪製版面草圖</li>
+<li>完成視覺設計</li>
+<li>標示資料來源</li>
+<li>進行同儕回饋</li>
+</ol>
+<h4>學習重點</h4>
+<ul>
+<li>摘要能力</li>
+<li>資訊分類</li>
+<li>圖文轉譯</li>
+<li>視覺表達</li>
+</ul>
+<h3>活動二：錯誤圖表診斷</h3>
+<p>提供幾張有問題的圖表，讓學生找出錯誤。</p>
+<p>可包含：</p>
+<ul>
+<li>圓餅圖總和超過 100%</li>
+<li>長條圖基準線不一致</li>
+<li>顏色意義混亂</li>
+<li>資料缺少單位</li>
+<li>字體太小</li>
+<li>圖示比例誤導</li>
+<li>來源不明</li>
+</ul>
+<p>學生需說明：</p>
+<ol>
+<li>問題在哪裡</li>
+<li>為何會造成誤解</li>
+<li>應如何修正</li>
+</ol>
+<h3>活動三：同一份資料，多種視覺化</h3>
+<p>提供相同資料，要求學生分別製作：</p>
+<ul>
+<li>長條圖</li>
+<li>圓餅圖</li>
+<li>象形圖</li>
+<li>比較表</li>
+</ul>
+<p>再討論：</p>
+<ul>
+<li>哪一種最容易比較？</li>
+<li>哪一種最吸引人？</li>
+<li>哪一種最精確？</li>
+<li>哪一種最適合高中生？</li>
+</ul>
+<h3>活動四：校園資料視覺化</h3>
+<p>可選擇：</p>
+<ul>
+<li>圖書館借閱資料</li>
+<li>班級閱讀調查</li>
+<li>學生通勤方式</li>
+<li>校園能源使用</li>
+<li>社團參與情形</li>
+<li>手機使用時間</li>
+<li>自主學習主題分布</li>
+</ul>
+<p>學生完成：</p>
+<ol>
+<li>問題設定</li>
+<li>資料整理</li>
+<li>圖表製作</li>
+<li>結果解釋</li>
+<li>行動建議</li>
+</ol>
+</div></section><section class="chapter" data-index="23" data-title="二十三、資訊圖表設計範例架構" id="chapter-23"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">23</span><span class="chapter-title">二十三、資訊圖表設計範例架構</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<h3>範例一：小論文研究流程</h3>
+<h4>標題</h4>
+<p>小論文研究流程：從興趣到成果發表</p>
+<h4>內容結構</h4>
+<ol>
+<li>發現興趣</li>
+<li>選定主題</li>
+<li>縮小範圍</li>
+<li>提出研究問題</li>
+<li>蒐集資料</li>
+<li>評估資料來源</li>
+<li>選擇研究方法</li>
+<li>分析資料</li>
+<li>撰寫內容</li>
+<li>修改與校對</li>
+<li>標示引用</li>
+<li>完成發表</li>
+</ol>
+<h4>適合形式</h4>
+<ul>
+<li>垂直流程圖</li>
+<li>路徑式圖表</li>
+<li>闖關地圖</li>
+<li>時間軸</li>
+<li>循環圖</li>
+</ul>
+<h3>範例二：AI 資訊查證</h3>
+<h4>標題</h4>
+<p>看到 AI 生成內容，先做五項查證</p>
+<h4>五個步驟</h4>
+<ol>
+<li>查看原始來源</li>
+<li>確認作者與機構</li>
+<li>比對其他可信資料</li>
+<li>檢查日期與脈絡</li>
+<li>判斷證據是否充分</li>
+</ol>
+<h4>適合形式</h4>
+<ul>
+<li>五步驟流程圖</li>
+<li>盾牌式結構</li>
+<li>檢核表</li>
+<li>環形流程圖</li>
+</ul>
+<h3>範例三：高中生閱讀趨勢</h3>
+<h4>標題</h4>
+<p>高中生最常閱讀哪些類型的書？</p>
+<h4>內容區塊</h4>
+<ul>
+<li>熱門類別排行</li>
+<li>年級差異</li>
+<li>借閱月份趨勢</li>
+<li>熱門書籍</li>
+<li>閱讀動機</li>
+<li>圖書館採購建議</li>
+</ul>
+<h4>適合形式</h4>
+<ul>
+<li>儀表板</li>
+<li>長條圖</li>
+<li>折線圖</li>
+<li>關鍵數字卡</li>
+<li>書籍圖示陣列</li>
+</ul>
+</div></section><section class="chapter" data-index="24" data-title="二十四、資訊圖表設計的最終原則" id="chapter-24"><button aria-expanded="true" class="chapter-toggle" type="button"><span class="chapter-no">24</span><span class="chapter-title">二十四、資訊圖表設計的最終原則</span><span aria-hidden="true" class="chapter-arrow">⌄</span></button><div class="chapter-body">
+<p>資訊圖表設計可以歸納為十項原則：</p>
+<ol>
+<li><strong>先確認目的，再選擇形式。</strong></li>
+<li><strong>先整理資訊，再進行美化。</strong></li>
+<li><strong>一張圖表只聚焦一個核心主題。</strong></li>
+<li><strong>使用適合資料關係的圖表。</strong></li>
+<li><strong>讓重要資訊最先被看見。</strong></li>
+<li><strong>文字、圖像與數據必須互相支持。</strong></li>
+<li><strong>刪除不必要的裝飾與重複內容。</strong></li>
+<li><strong>維持色彩、字體與圖示的一致性。</strong></li>
+<li><strong>確保資料正確、比例誠實並標示來源。</strong></li>
+<li><strong>從目標受眾的閱讀情境進行測試。</strong></li>
+</ol>
+<p>最理想的資訊圖表，不是讓讀者讚嘆設計有多複雜，而是讓讀者在短時間內自然理解：</p>
+<blockquote class="callout">
+<p><strong>這張圖表在說什麼、為什麼重要，以及我接下來可以做什麼。</strong></p>
+</blockquote>
+</div></section>
+    <section class="visual-card checklist" aria-labelledby="check-title">
+      <h2 id="check-title">設計完成檢核表</h2>
+      <p>逐項確認後，進度會自動保存在目前瀏覽器中。</p>
+      <div class="check-progress" aria-hidden="true"><span></span></div><div id="checkText">已完成 0／10 項</div>
+      <div class="checklist-grid"><label class="check-item"><input type="checkbox"><span>核心訊息可以用一句話清楚說明</span></label><label class="check-item"><input type="checkbox"><span>資料、數值、比例、單位與來源正確</span></label><label class="check-item"><input type="checkbox"><span>圖表類型符合比較、趨勢、占比或關係</span></label><label class="check-item"><input type="checkbox"><span>閱讀順序、分組與視覺層級清楚</span></label><label class="check-item"><input type="checkbox"><span>字級適合手機、投影或列印情境</span></label><label class="check-item"><input type="checkbox"><span>色彩具有固定語意且不只依賴顏色</span></label><label class="check-item"><input type="checkbox"><span>圖示風格、線條、尺寸與視覺重量一致</span></label><label class="check-item"><input type="checkbox"><span>已刪除不必要裝飾、重複資訊與雜訊</span></label><label class="check-item"><input type="checkbox"><span>圖表比例誠實，沒有立體效果或尺度誤導</span></label><label class="check-item"><input type="checkbox"><span>讀者看完後知道結論與下一步行動</span></label></div>
+      <button id="resetChecks" class="tool-btn" type="button" style="margin-top:.8rem">重設檢核</button>
+    </section>
+    <section class="visual-card quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">五題快速自我測驗</h2>
+      <div class="quiz-q"><strong>1. 需要精確比較多個類別時，通常最適合哪一種圖表？</strong><div class="quiz-options"><label><input type="radio" name="q1" value="a">圓餅圖</label><label><input type="radio" name="q1" value="b">長條圖</label><label><input type="radio" name="q1" value="c">裝飾性插圖</label></div></div>
+      <div class="quiz-q"><strong>2. 下列何者最可能增加外在認知負荷？</strong><div class="quiz-options"><label><input type="radio" name="q2" value="a">清楚分組</label><label><input type="radio" name="q2" value="b">一致圖示</label><label><input type="radio" name="q2" value="c">過多顏色與裝飾</label></div></div>
+      <div class="quiz-q"><strong>3. 資訊圖表設計最合理的起點是什麼？</strong><div class="quiz-options"><label><input type="radio" name="q3" value="a">確定溝通目的與核心訊息</label><label><input type="radio" name="q3" value="b">先挑選漂亮模板</label><label><input type="radio" name="q3" value="c">先加入動畫</label></div></div>
+      <div class="quiz-q"><strong>4. 無障礙設計為何不能只依靠顏色？</strong><div class="quiz-options"><label><input type="radio" name="q4" value="a">顏色會增加檔案大小</label><label><input type="radio" name="q4" value="b">部分讀者可能難以辨識色彩差異</label><label><input type="radio" name="q4" value="c">所有圖表只能黑白</label></div></div>
+      <div class="quiz-q"><strong>5. AI 產生資訊圖表後，最重要的後續工作是什麼？</strong><div class="quiz-options"><label><input type="radio" name="q5" value="a">直接發布</label><label><input type="radio" name="q5" value="b">加入更多特效</label><label><input type="radio" name="q5" value="c">人工查核資料、文字與比例</label></div></div>
+      <button id="quizSubmit" class="tool-btn" type="button">送出答案</button><div class="quiz-result" aria-live="polite"></div>
+    </section>
+  </main>
+</div>
+<button class="back-top" type="button" aria-label="回到頁面頂端">↑</button>
+<footer>視覺化設計：資訊圖表（Infographics）的理論與技巧｜單一 HTML 互動式教學版</footer>
+<script>
+const root=document.documentElement;
+const sections=[...document.querySelectorAll('.chapter')];
+const tocLinks=[...document.querySelectorAll('.toc-link')];
+const progress=document.querySelector('.progress-top');
+const backTop=document.querySelector('.back-top');
+const resultNote=document.querySelector('.result-note');
+
+function updateScroll(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  progress.style.width=(max>0?scrollY/max*100:0)+'%';
+  backTop.style.display=scrollY>650?'block':'none';
+}
+addEventListener('scroll',updateScroll,{passive:true});updateScroll();
+backTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+
+document.querySelectorAll('.chapter-toggle').forEach(btn=>btn.addEventListener('click',()=>{
+  const section=btn.closest('.chapter');
+  section.classList.toggle('collapsed');
+  btn.setAttribute('aria-expanded',String(!section.classList.contains('collapsed')));
+}));
+
+document.getElementById('expandAll').addEventListener('click',()=>sections.forEach(s=>{s.classList.remove('collapsed');s.querySelector('button').setAttribute('aria-expanded','true')}));
+document.getElementById('collapseAll').addEventListener('click',()=>sections.forEach(s=>{s.classList.add('collapsed');s.querySelector('button').setAttribute('aria-expanded','false')}));
+
+document.getElementById('themeBtn').addEventListener('click',()=>{
+  const dark=root.getAttribute('data-theme')==='dark';
+  root.setAttribute('data-theme',dark?'light':'dark');
+  document.getElementById('themeBtn').textContent=dark?'深色':'淺色';
+});
+let scale=1;
+document.getElementById('fontDown').addEventListener('click',()=>{scale=Math.max(.88,scale-.08);root.style.setProperty('--font-scale',scale)});
+document.getElementById('fontUp').addEventListener('click',()=>{scale=Math.min(1.28,scale+.08);root.style.setProperty('--font-scale',scale)});
+document.getElementById('printBtn').addEventListener('click',()=>print());
+
+function clearMarks(){document.querySelectorAll('mark[data-search]').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)))}
+function applySearch(q){
+  clearMarks();
+  let shown=0;
+  sections.forEach(s=>{
+    const text=s.textContent.toLowerCase();
+    const ok=!q||text.includes(q.toLowerCase());
+    s.classList.toggle('hidden',!ok);
+    if(ok){shown++;if(q){s.classList.remove('collapsed');const walker=document.createTreeWalker(s.querySelector('.chapter-body'),NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);for(const n of nodes){const idx=n.nodeValue.toLowerCase().indexOf(q.toLowerCase());if(idx>=0){const before=n.nodeValue.slice(0,idx),hit=n.nodeValue.slice(idx,idx+q.length),after=n.nodeValue.slice(idx+q.length);const frag=document.createDocumentFragment();frag.append(before);const mark=document.createElement('mark');mark.dataset.search='1';mark.textContent=hit;frag.append(mark,after);n.replaceWith(frag);break}}}}
+  });
+  resultNote.textContent=`顯示 ${shown}／${sections.length} 個章節`;
+  document.querySelector('.empty-state').style.display=shown?'none':'block';
+}
+const search=document.getElementById('search');
+search.addEventListener('input',()=>applySearch(search.value.trim()));
+
+document.querySelectorAll('.filter-chip').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.filter-chip').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  search.value='';clearMarks();
+  const f=btn.dataset.filter;
+  let shown=0;
+  sections.forEach(s=>{const ok=f==='all'||f.split(',').includes(s.dataset.index);s.classList.toggle('hidden',!ok);if(ok)shown++});
+  resultNote.textContent=`顯示 ${shown}／${sections.length} 個章節`;
+}));
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){tocLinks.forEach(a=>a.classList.toggle('active',a.dataset.target===e.target.id))}})
+},{rootMargin:'-20% 0px -70% 0px'});
+sections.forEach(s=>observer.observe(s));
+
+const chartMap={
+  compare:['長條圖／水平長條圖','用共同基準線比較不同類別；類別多或標籤長時使用水平長條圖。'],
+  trend:['折線圖','用連續時間軸呈現變化、趨勢與轉折；避免塞入過多資料線。'],
+  share:['圓餅圖或百分比長條圖','類別少且確實構成整體時可用圓餅圖；需要精確比較時改用百分比長條圖。'],
+  relation:['散布圖','以 X、Y 軸呈現兩個數值變項的關係，並標記異常值；不要把相關直接解釋成因果。'],
+  process:['流程圖','使用一致節點、編號與單一路徑呈現步驟、程序或決策。'],
+  time:['時間軸','固定閱讀方向，清楚標示年份、事件與重要轉折。'],
+  location:['地圖','呈現空間差異，務必附上圖例、單位、時間與資料範圍。'],
+  hierarchy:['樹狀圖或金字塔','用層級、包含關係或上下結構組織概念。']
+};
+const chartSelect=document.getElementById('chartSelect');
+const chartResult=document.getElementById('chartResult');
+function updateChart(){const [name,desc]=chartMap[chartSelect.value];chartResult.innerHTML=`<strong>${name}</strong><br>${desc}`}
+chartSelect.addEventListener('change',updateChart);updateChart();
+
+const checks=[...document.querySelectorAll('.check-item input')];
+const checkBar=document.querySelector('.check-progress span');
+const checkText=document.getElementById('checkText');
+function storeGet(key){try{return localStorage.getItem(key)}catch(e){return null}}
+function storeSet(key,value){try{localStorage.setItem(key,value)}catch(e){}}
+function storeRemove(key){try{localStorage.removeItem(key)}catch(e){}}
+checks.forEach((c,i)=>{c.checked=storeGet('infoCheck'+i)==='1';c.addEventListener('change',()=>{storeSet('infoCheck'+i,c.checked?'1':'0');updateChecks()})});
+function updateChecks(){const done=checks.filter(c=>c.checked).length;checkBar.style.width=(done/checks.length*100)+'%';checkText.textContent=`已完成 ${done}／${checks.length} 項`}
+updateChecks();
+document.getElementById('resetChecks').addEventListener('click',()=>{checks.forEach((c,i)=>{c.checked=false;storeRemove('infoCheck'+i)});updateChecks()});
+
+document.getElementById('quizSubmit').addEventListener('click',()=>{
+  const answers={q1:'b',q2:'c',q3:'a',q4:'b',q5:'c'};let score=0;
+  Object.entries(answers).forEach(([q,a])=>{const picked=document.querySelector(`input[name="${q}"]:checked`);if(picked&&picked.value===a)score++});
+  const out=document.querySelector('.quiz-result');out.style.display='block';out.textContent=`你答對 ${score}／5 題。${score===5?'已掌握核心原則！':score>=3?'基礎觀念良好，可再複習圖表選擇與視覺層級。':'建議從核心理論與常見錯誤章節重新檢視。'}`;
+});
+
+const mobileSelect=document.getElementById('mobileToc');
+mobileSelect.addEventListener('change',()=>{const el=document.getElementById(mobileSelect.value);if(el)el.scrollIntoView({behavior:'smooth'})});
+</script>
+</body></html>
